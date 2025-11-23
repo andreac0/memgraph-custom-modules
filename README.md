@@ -55,10 +55,10 @@ Common deployment pattern is to run Memgraph, Elasticsearch, Qdrant and MindB as
 
 - How it works: it uses the Elasticsearch Python client and retrieves a document by ID using `es.get(index=index_name, id=doc_id)` and returns the relevant field.
 
-- Example usage in Memgraph Cypher (assuming module name is available as `query_modules.elastic`):
+- Example usage in Memgraph Cypher:
 
 ```cypher
-RETURN query_modules.get_text('document-id-123', 'my_index') AS text
+RETURN elastic.get_text('document-id-123', 'my_index') AS text
 ```
 
 If you want to fetch embeddings and use them in-memory for a nearest-neighbor routine or to pass to other procedures, call `get_embedding` the same way.
@@ -75,7 +75,7 @@ If you want to fetch embeddings and use them in-memory for a nearest-neighbor ro
 - Example Memgraph usage:
 
 ```cypher
-CALL query_modules.mindb_search('my_vector_db', [0.12, 0.04, ...], 10)
+CALL mindb.mindb_search('my_vector_db', [0.12, 0.04, ...], 10)
 YIELD external_id, score
 RETURN external_id, score
 LIMIT 10
@@ -97,7 +97,7 @@ LIMIT 10
 - Example Memgraph usage:
 
 ```cypher
-CALL query_modules.qdrant_search('articles', [0.03, 0.01, ...], ['news'], 25)
+CALL qdrant.qdrant_search('articles', [0.03, 0.01, ...], ['news'], 25)
 YIELD external_id, score
 RETURN external_id, score
 LIMIT 25
@@ -114,7 +114,7 @@ If you store a property on nodes that holds an external ID that matches `externa
 Example:
 
 ```cypher
-CALL query_modules.qdrant_search('articles', [0.1,0.2,0.3], NULL, 10)
+CALL qdrant.qdrant_search('articles', [0.1,0.2,0.3], NULL, 10)
 YIELD external_id, score
 MATCH (d:Document {id: external_id})
 RETURN d, score
